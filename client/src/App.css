@@ -1,0 +1,505 @@
+/* ComfyUI-style panels and form */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  margin-bottom: 20px;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--comfy-text);
+  margin: 0 0 4px 0;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--comfy-text-muted);
+  margin: 0;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Panels */
+.panel {
+  background: var(--comfy-bg-elevated);
+  border: 1px solid var(--comfy-border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.panel-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  color: var(--comfy-text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Settings Panel */
+.settings-panel {
+  background: var(--comfy-bg);
+  border-color: var(--comfy-accent);
+}
+
+/* Add Panel */
+.add-panel {
+  /* accent border on top */
+  border-top: 2px solid var(--comfy-accent);
+}
+
+.add-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.add-header .panel-title {
+  margin: 0;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--comfy-text-muted);
+  cursor: pointer;
+}
+
+.toggle-label input {
+  accent-color: var(--comfy-accent);
+}
+
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.add-row {
+  display: flex;
+  gap: 10px;
+}
+
+.add-row .select {
+  flex: 0 0 180px;
+}
+
+.add-row .btn {
+  flex-shrink: 0;
+}
+
+/* Form elements */
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--comfy-text);
+}
+
+.required {
+  color: var(--comfy-error);
+}
+
+.muted {
+  color: var(--comfy-text-muted);
+  font-weight: 400;
+}
+
+.input,
+.select,
+.textarea {
+  background: var(--comfy-bg-input);
+  border: 1px solid var(--comfy-border);
+  border-radius: 6px;
+  color: var(--comfy-text);
+  padding: 10px 12px;
+  width: 100%;
+  transition: border-color 0.15s ease;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 80px;
+  font-family: inherit;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--comfy-text-muted);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--comfy-accent);
+}
+
+.input:disabled,
+.select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.input-sm,
+.select-sm {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+.select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239d9d9d' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  border: none;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.btn-primary {
+  background: var(--comfy-accent);
+  color: #fff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--comfy-accent-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: var(--comfy-bg-input);
+  color: var(--comfy-text);
+  border: 1px solid var(--comfy-border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--comfy-border);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--comfy-text-muted);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--comfy-text);
+  background: var(--comfy-bg-input);
+}
+
+.btn-danger:hover:not(:disabled) {
+  color: var(--comfy-error);
+}
+
+.btn-icon {
+  padding: 8px;
+  background: var(--comfy-bg-input);
+  border: 1px solid var(--comfy-border);
+  border-radius: 6px;
+  color: var(--comfy-text-muted);
+}
+
+.btn-icon:hover {
+  color: var(--comfy-text);
+  border-color: var(--comfy-text-muted);
+}
+
+/* Queue Panel */
+.queue-panel {
+  flex: 1;
+}
+
+.queue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.queue-header .panel-title {
+  margin: 0;
+}
+
+.queue-count {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--comfy-text-muted);
+  margin-left: 8px;
+}
+
+.queue-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--comfy-text-muted);
+  padding: 32px 16px;
+  margin: 0;
+}
+
+/* Queue List */
+.queue-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.queue-item {
+  background: var(--comfy-bg);
+  border: 1px solid var(--comfy-border);
+  border-radius: 6px;
+  padding: 12px;
+  transition: border-color 0.15s ease;
+}
+
+.queue-item:hover {
+  border-color: var(--comfy-text-muted);
+}
+
+.queue-item.status-downloading {
+  border-color: var(--comfy-accent);
+  background: rgba(14, 99, 156, 0.08);
+}
+
+.queue-item.status-done {
+  border-color: var(--comfy-success);
+  background: rgba(78, 201, 176, 0.08);
+}
+
+.queue-item.status-error {
+  border-color: var(--comfy-error);
+  background: rgba(244, 135, 113, 0.08);
+}
+
+.queue-item-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.queue-item-info {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.status-dot.status-pending {
+  background: var(--comfy-text-muted);
+}
+
+.status-dot.status-downloading {
+  background: var(--comfy-accent);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.status-dot.status-done {
+  background: var(--comfy-success);
+}
+
+.status-dot.status-error {
+  background: var(--comfy-error);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.queue-item-details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.queue-item-filename {
+  font-weight: 500;
+  color: var(--comfy-text);
+  word-break: break-all;
+}
+
+.queue-item-folder {
+  font-size: 0.8rem;
+  color: var(--comfy-accent);
+  background: rgba(14, 99, 156, 0.15);
+  padding: 2px 8px;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+.queue-item-url {
+  font-size: 0.8rem;
+  color: var(--comfy-text-muted);
+  word-break: break-all;
+}
+
+.queue-item-error {
+  font-size: 0.8rem;
+  color: var(--comfy-error);
+  margin-top: 4px;
+}
+
+.queue-item-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.downloading-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--comfy-accent);
+}
+
+.done-check {
+  font-size: 0.85rem;
+  color: var(--comfy-success);
+  font-weight: 500;
+}
+
+.edit-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.edit-row .input-sm {
+  flex: 1;
+  min-width: 120px;
+}
+
+.edit-row .select-sm {
+  flex: 0 0 140px;
+}
+
+/* Spinner */
+.spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Footer */
+.footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--comfy-border);
+  font-size: 0.85rem;
+  color: var(--comfy-text-muted);
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .app {
+    padding: 16px;
+  }
+
+  .header-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .add-row {
+    flex-direction: column;
+  }
+
+  .add-row .select {
+    flex: 1;
+  }
+
+  .queue-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .queue-item-main {
+    flex-direction: column;
+  }
+
+  .queue-item-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}

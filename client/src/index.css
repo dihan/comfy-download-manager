@@ -1,0 +1,41 @@
+/* ComfyUI-style theme: dark sidebar #1e1e1e, Source Sans 3, panel styling */
+:root {
+  --comfy-bg: #1e1e1e;
+  --comfy-bg-elevated: #252526;
+  --comfy-bg-input: #3c3c3c;
+  --comfy-border: #454545;
+  --comfy-text: #d4d4d4;
+  --comfy-text-muted: #9d9d9d;
+  --comfy-accent: #0e639c;
+  --comfy-accent-hover: #1177bb;
+  --comfy-success: #4ec9b0;
+  --comfy-error: #f48771;
+  --comfy-font: "Source Sans 3", "Source Sans Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--comfy-font);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--comfy-text);
+  background: var(--comfy-bg);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+input, select, button, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+}
